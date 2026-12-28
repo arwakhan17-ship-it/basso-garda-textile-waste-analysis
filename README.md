@@ -1,30 +1,30 @@
-# Separate Textile Waste Collection in Basso Garda (2020–2025)
+# Raccolta Differenziata dei Tessili nel Basso Garda (2020–2025)
 
-End-to-end data analysis project in **Microsoft Excel & Power Query** examining 6 years of official **ISPRA municipal waste open data (2020–2025)** across ~1,500 Lombardy municipalities (`8,963` validated records), with a deep-dive comparison of 6 neighboring municipalities in southern Lake Garda (**Basso Garda**).
+Progetto completo di data analysis in **Microsoft Excel e Power Query** basato su 6 anni di dati aperti ufficiali **ISPRA sui rifiuti urbani (2020–2025)** per tutti i comuni della Lombardia (`8.963` record validati), con un approfondimento comparativo su 6 comuni del **Basso Garda**.
 
-## Project Scope & Territorial Segmentation
-* **Lakefront / Tourist Cluster (`Riviera (Turistico)`):** Desenzano del Garda, Sirmione, Padenghe sul Garda
-* **Inland / Mixed Cluster (`Entroterra (Misto)`):** Lonato del Garda, Calcinato, Bedizzole
-* **External Benchmarks:** Province of Brescia (`Benchmark Brescia`) and Lombardy Region (`Benchmark Lombardia`)
+## Perimetro del progetto e segmentazione territoriale
+* **Riviera (Turistico):** Desenzano del Garda, Sirmione, Padenghe sul Garda
+* **Entroterra (Misto):** Lonato del Garda, Calcinato, Bedizzole
+* **Benchmark esterni:** Provincia di Brescia (`Benchmark Brescia`) e Regione Lombardia (`Benchmark Lombardia`)
 
-## Key Findings (2020–2025)
-* **+21.3% Total Volume Growth (`1,716.62 t` cumulative):** Annual separate textile collection rose from `275.45 t` in 2020 to `337.70 t` in 2025, averaging `3.38 kg/resident/year` (`3.96 kg/resident` in 2025).
-* **Inland Municipalities Outperform Benchmarks:** The inland cluster (`3.64 kg/resident/year` average; `4.61 kg` in 2025) consistently outperformed both the Province of Brescia (`3.58 kg`) and Lombardy (`2.78 kg`) averages, led by Bedizzole (`4.47 kg`) and a sharp 2025 surge in Calcinato (`6.13 kg/resident`, `+141.1%` YoY).
-* **Tourist Denominator Effect (`0.56%` vs. `0.78%` RD Share):** While Desenzano del Garda led raw tonnage (`533.73 t`), textiles represented a `40%` higher share of total sorted waste in inland towns (`0.78%`) than in lakefront towns (`0.56%`), where summer tourism increases organic and packaging waste without proportionally increasing household clothing drop-offs.
-* **Targeted Growth Opportunity:** Padenghe sul Garda (`1.91 kg/resident`; `0.35%` RD share) stands out as the primary candidate for additional drop-off points and resident awareness campaigns.
+## Principali evidenze emerse (2020–2025)
+* **Crescita dei volumi del +21,3% (`1.716,62 t` complessive):** La raccolta differenziata dei tessili nei 6 comuni è passata da `275,45 t` nel 2020 a `337,70 t` nel 2025, con una media d'area di `3,38 kg/abitante/anno` (`3,96 kg/ab` nel 2025).
+* **Primato dell'entroterra rispetto ai benchmark provinciali e regionali:** Il cluster dell'entroterra (`3,64 kg/ab` medi; `4,61 kg/ab` nel 2025) supera sia la media della **Provincia di Brescia** (`3,58 kg/ab`) sia quella della **Regione Lombardia** (`2,78 kg/ab`), trainato dalla continuità di Bedizzole (`4,47 kg/ab`) e dal forte balzo di Calcinato nel 2025 (`6,13 kg/ab`, `+141,1%` su base annua).
+* **Effetto denominatore nei comuni turistici (`0,56%` vs `0,78%` sulla RD):** Pur guidando i volumi assoluti (Desenzano del Garda con `533,73 t`), i comuni rivieraschi registrano un'incidenza dei tessili sulla raccolta differenziata inferiore rispetto all'entroterra (`0,56%` contro `0,78%`), poiché i flussi turistici estivi incrementano soprattutto organico e imballaggi senza generare un analogo conferimento di abiti usati.
+* **Priorità operative:** Padenghe sul Garda (`1,91 kg/ab/anno`; `0,35%` sulla RD) rappresenta il principale margine di miglioramento attraverso il potenziamento dei punti di conferimento e campagne mirate ai residenti.
 
-## Technical Workflow & Workbook Structure
-1. **`Clean_data` (Power Query ETL):** Automated multi-file folder ingestion (`Anno_2020`–`Anno_2025`), dynamic year extraction from filenames, entity resolution (`LONATO` vs. `LONATO DEL GARDA`), null/format error handling (`63` incomplete Lombardy benchmark rows removed), and custom territorial/regulatory columns (`Area_Group`, `Total RU (t)`, `Periodo`).
-2. **`Pivot_work` (7 Analytical Views):**
-   * **Analysis 1:** Annual textile collection volumes (`t`) by municipality
-   * **Analysis 2:** Weighted share of sorted waste (`% RD`) and total urban waste (`% RU`)
-   * **Analysis 3:** Per-resident normalized collection (`kg/resident/year`)
-   * **Analysis 4:** Benchmarking against Province of Brescia & Lombardy
-   * **Analysis 5:** Regulatory impact of Italy's 2022 mandate (`2020–2021` Pre-Obligation vs. `2022–2025` Post-Obligation)
-   * **Analysis 6:** Data completeness (`36/36` valid records) & year-over-year anomaly check (`% discordanza da`)
-   * **Analysis 7:** Cluster comparison (`Riviera` vs. `Entroterra`) testing summer tourism seasonality
-3. **`Dashboard`:** Executive view featuring dynamic KPI cards (`GETPIVOTDATA`), a 2×2 chart grid, and an interactive `Comune` Slicer (`Filtro dati`).
+## Flusso tecnico e struttura del file Excel
+1. **`Clean_data` (ETL in Power Query):** Importazione automatizzata da cartella (`Anno_2020`–`Anno_2025`), estrazione dinamica dell'anno dal nome file, normalizzazione della denominazione comunale (`LONATO`), gestione dei valori nulli ed errori di formato (`63` righe incomplete del benchmark Lombardia rimosse) e creazione di segmentazioni territoriali e normative (`Area_Group`, `Total RU (t)`, `Periodo`).
+2. **`Pivot_work` (7 Analisi Strutturate):**
+   * **Analisi 1:** Andamento dei volumi annui di raccolta tessili (`t`) per comune
+   * **Analisi 2:** Quota percentuale ponderata sulla raccolta differenziata (`% RD`) e sui rifiuti urbani totali (`% RU`)
+   * **Analisi 3:** Raccolta normalizzata rispetto alla popolazione residente (`kg/abitante/anno`)
+   * **Analisi 4:** Confronto con i benchmark Provincia di Brescia e Regione Lombardia
+   * **Analisi 5:** Impatto dell'obbligo normativo 2022 (`2020–2021` Pre-obbligo vs `2022–2025` Post-obbligo)
+   * **Analisi 6:** Verifica della completezza delle serie (`36/36` record validi) e analisi delle discontinuità interannuali (`% discordanza da`)
+   * **Analisi 7:** Confronto tra cluster (`Riviera` vs `Entroterra`) per valutare l'effetto della stagionalità turistica
+3. **`Dashboard`:** Vista esecutiva con KPI dinamici (`INFO.DATI.TAB.PIVOT`), griglia 2×2 dei grafici principali e filtro interattivo per comune (`Filtro dati`).
 
-## Files Included
-* `Rifiuti_Tessili_Basso_Garda_2020_2025.xlsx` — Complete Excel workbook with Power Query pipeline, 7 PivotTable analyses, and interactive Dashboard
-* `Report_Analisi_Tessili_Basso_Garda.docx` / `.pdf` — Full written report in Italian including methodology and data caveats
+## File inclusi nel repository
+* File Excel completo con pipeline Power Query, 7 analisi con Tabelle Pivot e Dashboard interattiva
+* Report completo in italiano con metodologia, risultati e limiti dei dati (*data caveats*)
